@@ -15,11 +15,12 @@ terraform {
 
 provider "aws" {
   region = "ap-south-1"
+  profile = var.profile
 
 }
 
 # Module for App1
 module "app1" {
   source = "./terraform-modules/app1"
-  instance_type = "t2.micro"
+  instance_type = var.instance_type
 }
