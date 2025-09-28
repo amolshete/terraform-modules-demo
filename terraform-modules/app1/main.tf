@@ -107,3 +107,35 @@ resource "aws_instance" "map-server" {
   }
   
 }
+
+
+
+variable "server_map_count" {
+    default = [
+        {
+            name = "dev_count"
+            instance_type = "t2.micro"
+            ami = "ami-02d26659fd82cf299" #ami is of ubuntu
+        },
+        {
+            name = "stage_count"
+            instance_type = "t2.small"
+            ami = "ami-01b6d88af12965bb6" #ami is of amazon linux
+        },
+        {    
+            name = "prod_count"
+            instance_type = "t2.medium"
+            ami = "ami-0cf8ec67f4b13b491" #ami is of redhat
+        }
+    ]
+    }
+
+resource "aws_instance" "map-server-count" {
+    count = length(var.server_map_count)
+    instance_type = var.server_map_count[count.index].instance_type
+    ami = var.server_map_count[count.index].ami
+    tags = {
+        Name = var.server_map_count[count.index].name
+    }
+}
+  
